@@ -1,5 +1,3 @@
-# Jela_Fit · sitio público
+# Jela Fit · sitio público
 
-Términos y condiciones, política de privacidad, recuperar contraseña y eliminar cuenta.
-
-La fuente está en el repositorio privado `Jela_Fit`, carpeta `web_publica/`.
+Se publica solo desde el repositorio Jela_Fit (workflow Web). No edites aquí: los cambios se pierden.

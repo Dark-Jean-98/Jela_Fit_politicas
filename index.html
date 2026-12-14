@@ -4,515 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jela Fit · Nutrición personalizada</title>
-<meta name="description" content="Jela Fit es una app de nutrición personalizada: calcula tu plan según tus medidas, evalúa qué objetivo es adecuado para ti y te acompaña con registros diarios y controles cada 15 días.">
+<meta name="description" content="Jela Fit calcula tu plan de alimentación con tus medidas, arma tu menú semanal con platos de tu cocina y tu lista de compras. Gratis para empezar.">
+<meta property="og:title" content="Jela Fit · Nutrición personalizada">
+<meta property="og:description" content="Jela Fit calcula tu plan de alimentación con tus medidas, arma tu menú semanal con platos de tu cocina y tu lista de compras. Gratis para empezar.">
+<meta property="og:image" content="apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calma, cercana, sin presión — "tu bienestar, a tu ritmo".
-   IDEA: la tarjeta de un plan nutricional hecho a mano, cálida como papel kraft.
-   PICTURE: el teléfono con la pantalla de Inicio real de la app.
-   COLOUR: arena #C7AF93 domina, café #6E5A49 sostiene, hoja #8FA07E como acento.
-   TYPE: Playfair Display para títulos, DM Sans para el texto. LAYOUT: bandas de borde a borde. */
-:root{color-scheme:light dark;
---bg:light-dark(#F8F4EE,#1f1913);--sup:light-dark(#FFFDFA,#2a221b);--apoyo:light-dark(#E9DDD0,#3a2f25);
---ink:light-dark(#6E5A49,#efe4d8);--suave:light-dark(#8f7a66,#bfae9c);--pri:#C7AF93;--sec:#B89B7C;
---osc:light-dark(#8C7259,#d9c2a6);--hoja:#8FA07E;--rojo:#B5776B;--borde:light-dark(#EDE4D9,#3d3229)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
-h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
-a{color:var(--osc)}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1140px;margin:auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
-.btn-p{background:var(--osc);color:#fff}.btn-p:disabled{opacity:.5;cursor:not-allowed}
-input,select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--borde);border-radius:12px;background:var(--sup);color:var(--ink);font:16px "DM Sans",sans-serif}
-input:focus,select:focus,.btn:focus-visible,a:focus-visible{outline:2px solid var(--sec);outline-offset:2px}
-label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-
-<style>
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
-.top .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;color:var(--ink);text-decoration:none}
-.logo i{font-style:normal;color:var(--pri)}.logo img{width:38px;height:38px;border-radius:11px}
-.nav{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--ink);font-size:15px;padding:6px 2px}
-.nav a:hover{color:var(--osc)}
-@media(max-width:600px){.top{position:static}.nav{margin-left:0;width:100%;gap:2px 16px}}
-</style>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#inicio"><img src="icon-192.png" alt=""><span>Jela Fit</span></a>
+  <a class="logo" href="./"><img src="favicon.png?v=2" alt=""><span>Jela Fit</span></a>
   <nav class="nav" aria-label="Secciones">
-    <a href="#como-funciona">Cómo funciona</a><a href="#crear-cuenta">Crear cuenta</a>
-    <a href="#eliminar-cuenta">Eliminar cuenta</a><a href="#terminos">Términos</a><a href="#privacidad">Privacidad</a>
+    <a href="./#funciones">Funciones</a><a href="./#planes">Planes</a><a href="./#preguntas">Preguntas</a>
+    <a class="btn btn-p" href="app/">Entrar</a>
   </nav>
 </div></header>
-
-<style>
-.hero{background:linear-gradient(135deg,var(--sec),var(--pri));color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(38px,6vw,60px);color:#fff}.hero p{font-size:18px;max-width:34em;opacity:.95}
-.tiendas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.tienda{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 18px 8px 14px;border-radius:12px;background:#111;color:#fff;text-decoration:none;border:1px solid #333}
-.tienda svg{width:28px;height:28px;flex:none}.tienda small{display:block;font-size:11px;opacity:.8;line-height:1.1}.tienda b{display:block;font-size:18px;line-height:1.15;font-weight:600}
-.tienda.pronto{opacity:.72;cursor:default}
-.tel{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18.5;background:#1b1510;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(60,40,20,.35)}
-.pant{height:100%;background:#F8F4EE;border-radius:28px;padding:20px 14px;color:#6E5A49;overflow:hidden;font-size:11px}
-.pant .t{font-family:"Playfair Display",serif;font-size:21px;margin:2px 0 12px}
-.pant .card{background:#FFFDFA;border:1px solid #EDE4D9;border-radius:14px;padding:10px 12px;margin-bottom:8px}
-.pant .card b{font-family:"Playfair Display",serif;font-size:20px;font-weight:500}
-.pant .ban{background:linear-gradient(135deg,#B89B7C,#C7AF93);color:#fff;border-radius:14px;padding:12px;margin-bottom:8px}
-.pant .ban b{font-family:"Playfair Display",serif;font-size:17px;font-weight:500;display:block}
-.barra{height:6px;border-radius:4px;background:#E9DDD0;margin-top:6px}.barra i{display:block;height:100%;border-radius:4px;background:#B89B7C}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tel{width:min(260px,70vw)}}
-</style>
+<main>
 <section class="band hero" id="inicio"><div class="wrap">
   <div>
-    <h1>Tu bienestar, a tu ritmo.</h1>
-    <p>Jela Fit calcula tu plan de alimentación con tus medidas reales, evalúa qué objetivo es seguro para ti y te acompaña cada día con recordatorios y controles cada 15 días.</p>
-    <div class="tiendas">
-      <!-- Reemplaza estos botones por las insignias oficiales de Google Play y App Store
-           (play.google.com/intl/es/badges y developer.apple.com/app-store/marketing/guidelines)
-           cuando tengas el enlace de la app publicada. -->
-      <a class="tienda" id="btn-play" href="#crear-cuenta" aria-label="Descargar en Google Play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C7AF93" d="M5 3.5v17l14-8.5z"/><path fill="#fff" opacity=".35" d="M5 3.5l9 8.5-9 8.5z"/></svg>
-        <span><small>DESCARGAR EN</small><b>Google Play</b></span>
-      </a>
-      <span class="tienda pronto" aria-label="App Store, próximamente">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#C7AF93" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="#C7AF93"/></svg>
-        <span><small>PRÓXIMAMENTE EN</small><b>App Store</b></span>
-      </span>
+    <span class="etiqueta">NUTRICIÓN PERSONALIZADA</span>
+    <h1>Come bien, a tu ritmo y a tu medida.</h1>
+    <p>Jela Fit calcula tu plan con tus medidas reales, arma tu menú semanal con platos de tu cocina y te dice exactamente qué comprar. Desde el celular o el computador, con la misma cuenta.</p>
+    <div class="acciones">
+      <a class="btn btn-p" href="app/">Empieza gratis</a>
+      <a class="btn btn-s" href="#planes">Ver planes</a>
     </div>
+    <p class="nota-hero">Pronto en Google Play. Mientras tanto, úsala desde tu navegador.</p>
   </div>
-  <div class="tel" role="img" aria-label="Pantalla de inicio de la app Jela Fit">
+  <div class="tel" role="img" aria-label="Pantalla de inicio de la app Jela Fit con datos de ejemplo">
     <div class="pant">
-      <div style="opacity:.7;letter-spacing:.08em">TU ESPACIO PERSONAL</div>
-      <div class="t">Hola, Camila 🌿</div>
-      <div class="ban"><span style="opacity:.85">TU PROCESO, TU RITMO</span><b>Un día a la vez.</b></div>
+      <div style="opacity:.7;letter-spacing:.08em">LUNES</div>
+      <div class="t">Hola, Camila</div>
+      <div class="ban"><span style="opacity:.85">TE FALTAN HOY</span><b>820 kcal · 46 g de proteína</b></div>
       <div class="dos">
-        <div class="card">Objetivo energético<br><b>2.407</b> kcal</div>
-        <div class="card">Proteína diaria<br><b>122</b> g</div>
+        <div class="card">Meta del día<br><b>2.150</b> kcal</div>
+        <div class="card">Proteína<br><b>128</b> g</div>
       </div>
-      <div class="card">Agua registrada · 4/8 vasos<div class="barra"><i style="width:50%"></i></div></div>
-      <div class="card">Próximo control<br><b>24 dic</b></div>
-      <div style="opacity:.6;text-align:center;margin-top:6px">Datos de ejemplo</div>
+      <div class="card"><div class="mini"><span class="ico c2"></span><span><b style="font-size:14px">Almuerzo</b><br>Merluza con puré y ensalada</span></div></div>
+      <div class="card"><div class="mini"><span class="ico c1"></span><span><b style="font-size:14px">Snack PM</b><br>Yogur griego con frutillas</span></div></div>
+      <div class="card">Agua · 5 de 8 vasos<div class="barra"><i style="width:62%;background:#4F7CA0"></i></div></div>
+      <div class="card">Proteína · 82 de 128 g<div class="barra"><i style="width:64%;background:#6E8B5E"></i></div></div>
+      <div style="opacity:.6;text-align:center;margin-top:4px">Datos de ejemplo</div>
     </div>
   </div>
 </div></section>
 
-<style>
-.rasgos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
-.rasgo{background:var(--sup);border:1px solid var(--borde);border-radius:18px;padding:22px}
-.rasgo .n{width:42px;height:42px;border-radius:12px;background:var(--apoyo);display:grid;place-items:center;margin-bottom:12px}
-.rasgo .n svg{width:22px;height:22px;stroke:var(--osc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rasgo p{margin:0;color:var(--suave)}
-.alerta{margin-top:26px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--rojo) 14%,var(--sup));border:1px solid color-mix(in srgb,var(--rojo) 35%,transparent);font-size:15px}
-</style>
-<section class="band" id="como-funciona"><div class="wrap">
+<section class="band" id="funciones"><div class="wrap centro">
+  <h2>Todo lo que necesitas para comer bien</h2>
+  <p class="lead">Sin dietas de moda ni cálculos a mano. Tus números, tus platos y tu lista del supermercado, en un solo lugar.</p>
+  <div class="grilla" style="text-align:left">
+    <article class="tarjeta"><div class="ico c1"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Plan a tu medida <span class="chip-p">PREMIUM</span></h3><p>Calorías y macros calculados con tu peso, altura, actividad y objetivo. Te decimos qué objetivo es seguro para ti y por qué.</p></article>
+    <article class="tarjeta"><div class="ico c2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+      <h3>Menú semanal <span class="chip-p">PREMIUM</span></h3><p>Siete días de desayunos, almuerzos, cenas y snacks, con los gramos exactos para tu meta y platos de tu cocina.</p></article>
+    <article class="tarjeta"><div class="ico c3"><svg viewBox="0 0 24 24"><path d="M6 4h10a2 2 0 012 2v14H8a2 2 0 01-2-2z"/><path d="M6 18a2 2 0 012-2h10M10 8h5M10 11h5"/></svg></div>
+      <h3>Recetas paso a paso <span class="chip-p">PREMIUM</span></h3><p>Con modo cocina, cantidades en crudo o cocido y reemplazos de ingredientes cuando te falta algo.</p></article>
+    <article class="tarjeta"><div class="ico c4"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10L20 7H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></div>
+      <h3>Lista de compras <span class="chip-p">PREMIUM</span></h3><p>Para la semana, 15 días o el mes, con envases reales del supermercado. Compártela con tu familia y hagan un solo mercado.</p></article>
+    <article class="tarjeta"><div class="ico c5"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg></div>
+      <h3>Tu progreso <span class="chip-p">PREMIUM</span></h3><p>Mediciones, fotos de antes y ahora, informe mensual y programas guiados con metas semanales.</p></article>
+    <article class="tarjeta"><div class="ico c6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+      <h3>Registro diario <span class="chip-p" style="background:var(--salvia)">GRATIS</span></h3><p>Anota lo que comes en segundos: buscador con fotos, código de barras, dictado por voz y comidas guardadas.</p></article>
+  </div>
+</div></section>
+
+<section class="band alterna"><div class="wrap duo">
+  <div>
+    <h2>Pensado para ti, no para un promedio</h2>
+    <p class="lead">Cada persona come distinto. Jela Fit se adapta a tu cuerpo, a tu salud y a tu cultura.</p>
+    <ul class="checks">
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Tu condición de salud.</b> Con diabetes o resistencia a la insulina, menos carbohidratos por comida y más fibra. Con enfermedad renal, la proteína justa.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Tus alergias.</b> Te avisamos antes de agregar algo que no puedes comer, y el menú nunca lo incluye.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Tu cocina y tu país.</b> Platos chilenos, argentinos, colombianos o venezolanos, con los nombres de los ingredientes como se dicen donde vives.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Tu rutina.</b> Cinco comidas con snacks o solo tres. Cenas fáciles y snacks que puedes llevar a la oficina.</span></li>
+    </ul>
+  </div>
+  <div class="platos" aria-label="Ejemplos de platos del menú">
+    <div class="plato"><small>Desayuno</small><b>Arepa con huevo y queso</b><div class="macros"><span>520 kcal</span><span>32 g prot.</span></div></div>
+    <div class="plato"><small>Snack</small><b>Yogur griego con frutillas</b><div class="macros"><span>210 kcal</span><span>15 g prot.</span></div></div>
+    <div class="plato"><small>Almuerzo</small><b>Charquicán con ensalada</b><div class="macros"><span>640 kcal</span><span>42 g prot.</span></div></div>
+    <div class="plato"><small>Cena</small><b>Omelette de espinaca</b><div class="macros"><span>430 kcal</span><span>36 g prot.</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="planes"><div class="wrap centro">
+  <h2>Empieza gratis. Pasa a Premium cuando quieras.</h2>
+  <p class="lead">Lleva tu registro diario sin pagar nada. Con Premium, Jela Fit piensa tu alimentación por ti.</p>
+  <div class="planes" style="text-align:left">
+    <div class="plan">
+      <h3>Gratis</h3><div class="precio">$0</div><p class="sub">Para siempre</p>
+      <ul>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Registro diario de comidas</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Calorías y macros del día</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Buscador con 358 alimentos</li>
+        <li class="no"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>Plan, menú, recetas y compras</li>
+      </ul>
+      <a class="btn btn-s" href="app/">Crear cuenta gratis</a>
+    </div>
+    <div class="plan destacado">
+      <h3>Premium <span class="chip-p">RECOMENDADO</span></h3><div class="precio">Próximamente</div><p class="sub">Mensual o anual</p>
+      <ul>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Todo lo del plan gratis</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Plan nutricional personalizado</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Menú semanal y recetas</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Lista de compras, también compartida</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Progreso, fotos e informe mensual</li>
+        <li class="si"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Programas guiados</li>
+      </ul>
+      <a class="btn btn-p" href="app/">Empieza gratis y mejora después</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alterna" id="como-funciona"><div class="wrap centro">
   <h2>Cómo funciona</h2>
-  <p style="max-width:42em">Primero conocemos tus datos. Luego te mostramos, con claridad, qué es adecuado para ti y qué no. Solo entonces generamos tu plan.</p>
-  <div class="rasgos">
-    <article class="rasgo"><div class="n"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V5m6 11v-4"/></svg></div>
-      <h3>Tus medidas, no un promedio</h3><p>Peso, altura y circunferencias permiten estimar tu composición corporal y tu gasto de energía.</p></article>
-    <article class="rasgo"><div class="n"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3>Evaluación de aptitud</h3><p>Te indicamos si un déficit, una recomposición o ganar masa muscular es adecuado para ti, con su motivo.</p></article>
-    <article class="rasgo"><div class="n"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-      <h3>Hábitos de cada día</h3><p>Registra tus porciones y tu agua en segundos, y recibe tus horarios de comida.</p></article>
-    <article class="rasgo"><div class="n"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></div>
-      <h3>Progreso cada 15 días</h3><p>Un recordatorio te avisa cuándo medirte y un gráfico te muestra cómo vas.</p></article>
-  </div>
-  <div class="alerta" role="note">
-    <b>Tu salud primero.</b> Jela Fit entrega estimaciones educativas y no reemplaza a un profesional de la salud.
-    Si al seguir tu plan sientes mareos, debilidad intensa, desmayos, palpitaciones, dolor en el pecho o cualquier malestar fuera de lo normal,
-    <b>suspende el plan y consulta a un médico</b>. En una emergencia llama al <b>131 (SAMU)</b>.
+  <div class="pasos" style="text-align:left">
+    <div class="paso"><h3>Crea tu cuenta</h3><p>Cuéntanos tu edad, tu actividad, tus alergias y tu cocina preferida.</p></div>
+    <div class="paso"><h3>Mídete</h3><p>Peso, altura, cintura y cuello con una cinta métrica. Te mostramos cómo hacerlo.</p></div>
+    <div class="paso"><h3>Recibe tu plan</h3><p>Te decimos qué objetivo es adecuado para ti y calculamos tus calorías y macros.</p></div>
+    <div class="paso"><h3>Come y registra</h3><p>Sigue tu menú, marca lo que comiste y revisa tu progreso cada 15 días.</p></div>
   </div>
 </div></section>
 
-<style>
-.form-band{background:var(--apoyo)}
-.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:start}
-.panel{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(20px,3vw,32px)}
-.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--osc)}
-.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}.msg.ok{display:block;background:color-mix(in srgb,var(--hoja) 22%,transparent)}.msg.err{display:block;background:color-mix(in srgb,var(--rojo) 22%,transparent)}
-.lista{padding-left:20px;margin:10px 0}.lista li{margin:4px 0}
-@media(max-width:760px){.form-grid{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band form-band" id="crear-cuenta"><div class="wrap form-grid">
+<section class="band dispositivos"><div class="wrap duo">
   <div>
-    <h2>Crea tu cuenta</h2>
-    <p>Regístrate aquí y luego inicia sesión en la app con el mismo correo y contraseña. Tus medidas puedes completarlas después, dentro de la app.</p>
-    <ul class="lista"><li>Es gratis.</li><li>Te enviaremos un correo para confirmar tu cuenta.</li><li>Solo para mayores de 18 años.</li></ul>
-  </div>
-  <form class="panel" id="f-registro" novalidate>
-    <label for="r-nombre">Nombre y apellido</label><input id="r-nombre" autocomplete="name" required>
-    <label for="r-email">Correo electrónico</label><input id="r-email" type="email" autocomplete="email" required>
-    <label for="r-pass">Contraseña (mínimo 8 caracteres)</label><input id="r-pass" type="password" autocomplete="new-password" minlength="8" required>
-    <div class="fila">
-      <div><label for="r-sexo">Sexo</label><select id="r-sexo" required><option value="">Elige…</option><option value="femenino">Femenino</option><option value="masculino">Masculino</option></select></div>
-      <div><label for="r-nac">Fecha de nacimiento</label><input id="r-nac" type="date" required></div>
+    <h2>En tu celular y en tu computador</h2>
+    <p class="lead">Es la misma cuenta en todos lados. Lo que registras en el teléfono aparece en el computador, y al revés.</p>
+    <div class="acciones">
+      <a class="btn btn-p" href="app/">Entrar desde el navegador</a>
+      <a class="btn btn-s btn-play pronto" href="#">Google Play · próximamente</a>
     </div>
-    <label for="r-act">Nivel de actividad</label>
-    <select id="r-act" required><option value="">Elige…</option><option value="sedentaria">Sedentaria · poco o nada de ejercicio</option><option value="ligera">Ligera · 1 a 3 días por semana</option><option value="moderada">Moderada · 3 a 5 días por semana</option><option value="activa">Activa · 6 a 7 días por semana</option><option value="muy_activa">Muy activa · entrenamiento diario intenso</option></select>
-    <label class="check"><input type="checkbox" id="r-ok"> <span>Acepto los <a href="#terminos">términos y condiciones</a> y la <a href="#privacidad">política de privacidad</a>, y autorizo a Jela Fit a tratar mis datos de salud para calcular y personalizar mi plan.</span></label>
-    <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center" id="r-btn">Crear mi cuenta</button>
-    <div class="msg" id="r-msg" role="status"></div>
-  </form>
-</div></section>
-
-<section class="band" id="recuperar-contrasena"><div class="wrap form-grid">
-  <div>
-    <h2>Recuperar tu contraseña</h2>
-    <p id="rc-intro">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva. Ábrelo desde este mismo navegador o desde tu teléfono.</p>
-    <p style="font-size:14px;color:var(--suave)">Después, inicia sesión en la app con tu contraseña nueva.</p>
   </div>
-  <div class="panel">
-    <form id="f-recuperar" novalidate>
-      <label for="rc-email">Correo de tu cuenta</label><input id="rc-email" type="email" autocomplete="email" required>
-      <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center" id="rc-btn">Enviar enlace</button>
-    </form>
-    <form id="f-nueva" novalidate hidden>
-      <label for="nc-pass">Contraseña nueva (mínimo 8 caracteres)</label><input id="nc-pass" type="password" autocomplete="new-password" minlength="8" required>
-      <label for="nc-pass2">Repite la contraseña nueva</label><input id="nc-pass2" type="password" autocomplete="new-password" required>
-      <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center" id="nc-btn">Guardar contraseña nueva</button>
-    </form>
-    <div class="msg" id="rc-msg" role="status"></div>
+  <ul class="checks" style="color:#efe4d8">
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Inicia sesión con tu correo o con Google.</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Tus datos se guardan cifrados y solo tú los ves.</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Modo claro u oscuro, como prefieras.</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Exporta tu historial en PDF o Excel cuando quieras.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="preguntas"><div class="wrap centro">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq" style="text-align:left">
+    <details><summary>¿Jela Fit reemplaza a mi nutricionista?</summary><p>No. Jela Fit es una herramienta de educación y organización: calcula estimaciones con fórmulas reconocidas y te ayuda a cumplir tu plan. Si tienes una condición de salud, úsala junto a tu equipo de salud.</p></details>
+    <details><summary>¿De dónde salen los valores nutricionales?</summary><p>De la base pública USDA FoodData Central, con valores en crudo y cocido para cada alimento. Las calorías se calculan con la fórmula de Mifflin-St Jeor y la grasa corporal con el método US Navy.</p></details>
+    <details><summary>¿Qué incluye el plan gratis?</summary><p>El registro diario de comidas con tus calorías y macros del día. El plan personalizado, el menú semanal, las recetas, la lista de compras y el seguimiento son parte de Premium.</p></details>
+    <details><summary>¿Puedo usar la misma cuenta en el celular y en el computador?</summary><p>Sí. Entras con el mismo correo (o con Google) y ves los mismos datos en los dos.</p></details>
+    <details><summary>Tengo diabetes o una alergia, ¿me sirve?</summary><p>Sí. El menú limita los carbohidratos por comida en diabetes y resistencia a la insulina, ajusta la proteína en enfermedad renal y nunca incluye los alimentos a los que eres alérgico. Igual consulta los cambios con tu médico.</p></details>
+    <details><summary>¿Cómo elimino mi cuenta?</summary><p>Desde la app (Mi perfil → Eliminar mi cuenta) o en <a href="eliminar-cuenta/">esta página</a>. Se borran todos tus datos de forma permanente.</p></details>
   </div>
+  <div class="aviso" role="note" style="text-align:left"><b>Tu salud primero.</b> Jela Fit entrega estimaciones educativas y no reemplaza a un profesional de la salud. Si estás embarazada, en lactancia o tienes antecedentes de trastornos de la conducta alimentaria, consulta antes de cambiar tu alimentación.</div>
 </div></section>
-
-<section class="band" id="eliminar-cuenta" style="background:var(--apoyo)"><div class="wrap form-grid">
-  <div>
-    <h2>Eliminar tu cuenta</h2>
-    <p>Puedes eliminar tu cuenta cuando quieras, desde la app (<b>Mi perfil → Eliminar mi cuenta</b>) o aquí mismo. Se borran de forma permanente:</p>
-    <ul class="lista"><li>Tu cuenta, perfil, alergias y condiciones de salud.</li><li>Tus controles, medidas, planes y registros diarios.</li><li>Tus recetas, menús, lista de compras y conversaciones.</li><li>Tu foto de perfil y tus fotografías de progreso.</li></ul>
-    <p>Los datos se eliminan de inmediato de la base de datos. Después podrás volver a registrarte con el mismo correo, empezando desde cero.</p>
-    <p style="font-size:14px;color:var(--suave)">¿No recuerdas tu contraseña? <a href="#recuperar-contrasena">Recupérala aquí</a>, o escríbenos a <b class="contacto"></b> desde el correo de tu cuenta y la eliminaremos por ti en un máximo de 30 días.</p>
-  </div>
-  <form class="panel" id="f-eliminar" novalidate>
-    <label for="e-email">Correo de tu cuenta</label><input id="e-email" type="email" autocomplete="email" required>
-    <label for="e-pass">Contraseña</label><input id="e-pass" type="password" autocomplete="current-password" required>
-    <label for="e-conf">Para confirmar, escribe <b>ELIMINAR</b></label><input id="e-conf" autocomplete="off" autocapitalize="characters">
-    <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center;background:var(--rojo)" id="e-btn" disabled>Eliminar definitivamente</button>
-    <div class="msg" id="e-msg" role="status"></div>
-  </form>
-</div></section>
-
-<style>
-.legal{background:var(--sup);border-top:1px solid var(--borde)}.legal .wrap{max-width:820px}
-.legal h3{margin-top:1.6em}.legal p,.legal li{color:var(--ink)}.meta{color:var(--suave);font-size:14px}
-</style>
-<section class="band legal" id="terminos"><div class="wrap">
-  <h2>Términos y condiciones de uso</h2>
-  <p class="meta">Versión vigente desde el 14 de diciembre de 2026.</p>
-  <p>Al crear una cuenta o usar Jela Fit aceptas estos términos. Léelos con calma: explican qué es la app, qué incluye cada plan, qué no es y cuál es tu responsabilidad al usarla.</p>
-
-  <h3>1. Qué es Jela Fit</h3>
-  <p>Jela Fit es una aplicación de educación y organización alimentaria para Android y web. A partir de los datos que tú ingresas, estima tu gasto de energía, tus macronutrientes y tu composición corporal con fórmulas de uso habitual (Mifflin-St Jeor y US Navy), te ayuda a registrar lo que comes y te propone menús, recetas y listas de compras. Los valores nutricionales de los alimentos provienen de la base pública USDA FoodData Central.</p>
-
-  <h3>2. Qué no es</h3>
-  <ul>
-    <li>No es un servicio médico ni nutricional profesional, y no reemplaza una consulta, un diagnóstico ni un tratamiento.</li>
-    <li>No es un dispositivo médico ni sirve para tratar, curar o prevenir enfermedades.</li>
-    <li>Sus resultados son aproximaciones: pueden diferir de tu situación real según la exactitud de tus datos, la marca de los alimentos y factores que la app no considera.</li>
-  </ul>
-
-  <h3>3. Plan gratuito y plan Premium</h3>
-  <ul>
-    <li><b>Gratuito:</b> te permite crear tu cuenta y llevar tu registro diario de comidas, con tus calorías y macronutrientes del día.</li>
-    <li><b>Premium:</b> suma funciones como el plan nutricional personalizado, el menú semanal, las recetas, la lista de compras (también compartida), el seguimiento con mediciones, fotos e informe mensual y los programas guiados. Las funciones incluidas pueden cambiar con el tiempo; siempre verás en la app qué incluye antes de contratar.</li>
-    <li>El precio, la duración (por ejemplo, mensual o anual), los días de prueba si los hay y la forma de pago se informan en la app antes de que confirmes la compra.</li>
-    <li>En Android, la suscripción se paga y se administra con <b>Google Play</b>: se renueva automáticamente al final de cada período, salvo que la canceles en Google Play antes de esa fecha. Al cancelar, mantienes Premium hasta el término del período pagado. Jela Fit no recibe ni guarda los datos de tu tarjeta.</li>
-    <li>Los reembolsos se rigen por las políticas de Google Play y por los derechos que te otorga la Ley N° 19.496 sobre protección de los derechos de los consumidores.</li>
-  </ul>
-
-  <h3>4. Tu responsabilidad</h3>
-  <ul>
-    <li>Las decisiones sobre tu alimentación, tu actividad física y tu salud son tuyas. Usas las recomendaciones de la app de forma voluntaria y bajo tu propia evaluación.</li>
-    <li>Debes ingresar datos verdaderos y actualizados (peso, altura, medidas, alergias y condiciones de salud). Datos incorrectos producen cálculos incorrectos.</li>
-    <li>Revisa siempre los ingredientes y las etiquetas: aunque la app evita los alimentos a los que dices ser alérgico o intolerante, no puede conocer la composición exacta de cada producto ni la contaminación cruzada.</li>
-    <li>Si estás embarazada o en lactancia, tienes diabetes, resistencia a la insulina, una enfermedad renal, cardiovascular u otra condición, tomas medicamentos o tienes antecedentes de trastornos de la conducta alimentaria, consulta a un profesional <b>antes</b> de cambiar tu alimentación. Los ajustes que hace la app para estas condiciones son orientativos y no reemplazan las indicaciones de tu equipo de salud.</li>
-    <li>Escucha a tu cuerpo: el progreso no es lineal y tu bienestar es más importante que cualquier número.</li>
-  </ul>
-
-  <h3>5. Si te sientes mal</h3>
-  <p>Si al seguir tu plan sientes mareos, debilidad intensa, desmayos, palpitaciones, dolor en el pecho, náuseas persistentes, síntomas de glucosa baja o cualquier malestar fuera de lo normal, <b>suspende el plan de inmediato y consulta a un médico</b>. En una emergencia llama al <b>131 (SAMU)</b> o acude al servicio de urgencia más cercano.</p>
-
-  <h3>6. Listas compartidas</h3>
-  <p>Si creas una lista de compras grupal o te unes a una con un código, las personas de esa lista verán tu nombre y la cantidad de cada producto que aporta tu menú. No ven tu plan, tu menú completo ni tus datos de salud. Comparte el código solo con personas de confianza.</p>
-
-  <h3>7. Uso correcto</h3>
-  <p>No uses la app para fines ilegales, no intentes acceder a datos de otras personas ni alterar el funcionamiento del servicio, y no copies ni revendas sus contenidos. Podemos suspender cuentas que incumplan estos términos.</p>
-
-  <h3>8. Limitación de responsabilidad</h3>
-  <p>Jela Fit se entrega tal como está. Hacemos lo posible para que la información sea correcta y el servicio esté disponible, pero no garantizamos resultados específicos de peso, salud o composición corporal, ni que el servicio funcione sin interrupciones. En la medida en que lo permita la ley chilena, Jela Fit no responde por daños derivados de decisiones tomadas a partir de los cálculos de la app, del ingreso de datos incorrectos o de no seguir las advertencias de salud de estos términos. Nada de lo anterior limita los derechos que te reconoce la Ley N° 19.496.</p>
-
-  <h3>9. Tu cuenta</h3>
-  <p>La app es para mayores de 18 años. Eres responsable de mantener tu contraseña en reserva. Puedes eliminar tu cuenta y todos tus datos cuando quieras, desde la app o en <a href="#eliminar-cuenta">esta página</a>. Eliminar la cuenta no cancela una suscripción de Google Play: cancélala también allí.</p>
-
-  <h3>10. Propiedad intelectual</h3>
-  <p>La marca Jela Fit, su logo, el diseño de la app y sus textos pertenecen a su titular. Los datos y las fotos que tú ingresas siguen siendo tuyos.</p>
-
-  <h3>11. Cambios</h3>
-  <p>Podemos actualizar estos términos. Publicaremos la nueva versión aquí con su fecha y te avisaremos en la app cuando el cambio sea relevante. Si el cambio afecta tu suscripción, te lo informaremos antes de la siguiente renovación.</p>
-
-  <h3>12. Ley aplicable y contacto</h3>
-  <p>Estos términos se rigen por las leyes de Chile. Para cualquier consulta escríbenos a <b class="contacto"></b>.</p>
-</div></section>
-
-<section class="band legal" id="privacidad" style="border-top:0"><div class="wrap">
-  <h2>Política de privacidad</h2>
-  <p class="meta">Versión vigente desde el 14 de diciembre de 2026.</p>
-  <p>Esta política explica qué datos trata la aplicación Jela Fit y este sitio web, para qué, dónde se guardan, con quién se comparten y cómo puedes ejercer tus derechos, de acuerdo con la Ley N° 19.628 sobre protección de la vida privada y, desde su entrada en vigencia, con las modificaciones de la Ley N° 21.719.</p>
-
-  <h3>1. Responsable</h3>
-  <p>El responsable del tratamiento es <b class="responsable"></b>, desarrollador de Jela Fit, con domicilio en Chile. Contacto: <b class="contacto"></b>.</p>
-
-  <h3>2. Datos que tratamos</h3>
-  <ul>
-    <li><b>Cuenta:</b> nombre, correo electrónico y contraseña (guardada cifrada; nunca la vemos). Si entras con Google, recibimos tu nombre y tu correo de Google.</li>
-    <li><b>Datos personales:</b> sexo, fecha de nacimiento, nivel de actividad del día a día, ejercicio habitual, cocina preferida, país donde vives y unidades de medida.</li>
-    <li><b>Datos de salud (sensibles):</b> peso, altura, circunferencias de cintura, cuello y cadera, estimaciones de composición corporal, alergias o intolerancias, condiciones de salud que tú indiques (por ejemplo, diabetes o enfermedad renal) y tu objetivo.</li>
-    <li><b>Uso de la app:</b> lo que registras cada día (alimentos, agua, actividad), tus planes, menús, recetas, listas de compras, despensa, eventos del calendario, programas y preferencias de comida.</li>
-    <li><b>Health Connect (opcional, solo Android):</b> si das permiso, la app <b>lee</b> tus pasos, tu sueño, tus entrenamientos y tu peso para mostrártelos en el Inicio. No escribe en Health Connect, no guarda esos datos en nuestros servidores y no los comparte.</li>
-    <li><b>Imágenes opcionales:</b> tu foto de perfil, fotos de progreso y fotos de tus recetas, si decides subirlas. Las fotos de progreso son privadas.</li>
-    <li><b>Suscripción:</b> si contratas Premium, el estado de tu suscripción (activa o no y hasta cuándo). Los pagos los procesa Google Play; no vemos ni guardamos tus datos de pago.</li>
-  </ul>
-  <p>No accedemos a tus contactos ni a tu ubicación. La cámara y la galería se usan solo cuando eliges una foto o escaneas un código de barras, y el micrófono solo cuando usas el dictado por voz (el audio se procesa en tu teléfono).</p>
-
-  <h3>3. Para qué los usamos</h3>
-  <ul>
-    <li>Calcular tu gasto de energía y tus macronutrientes, y evaluar qué objetivo es adecuado para ti según tus medidas y tu condición de salud.</li>
-    <li>Armar tu menú semanal, tus recetas y tu lista de compras respetando tus alergias, tus condiciones, tu cocina y lo que no te gusta.</li>
-    <li>Mostrarte tu progreso, tus informes y recordarte tus comidas y controles.</li>
-    <li>Gestionar tu cuenta, tu suscripción y responder tus consultas.</li>
-  </ul>
-  <p>No vendemos tus datos, no los usamos para publicidad y no los compartimos con terceros para fines propios de ellos.</p>
-
-  <h3>4. Base legal: tu consentimiento</h3>
-  <p>Tratamos tus datos de salud solo con tu consentimiento expreso, que entregas al crear tu cuenta. Registramos la fecha y la versión de la política que aceptaste. Puedes retirarlo en cualquier momento eliminando tu cuenta. Los datos de tu suscripción se tratan para cumplir el contrato que celebras al contratar Premium.</p>
-
-  <h3>5. Dónde se guardan y quién nos ayuda</h3>
-  <ul>
-    <li><b>Supabase</b> (base de datos, cuentas y archivos), con servidores en São Paulo, Brasil, acceso cifrado y reglas que impiden que una persona vea los datos de otra.</li>
-    <li><b>Google Cloud</b> (servidor que arma menús, recetas y listas de compras). Trabaja con tu sesión, sin acceso a los datos de otras personas.</li>
-    <li><b>Proveedor de inteligencia artificial</b> (OpenAI o Anthropic), solo si pides una receta nueva: recibe la comida, las metas de calorías y macronutrientes, tus alergias y preferencias de comida, tu cocina, tu país y la idea que escribas. <b>No recibe tu nombre, tu correo, tus medidas ni tus condiciones de salud.</b> Los gramos y los valores nutricionales siempre los calcula Jela Fit con la base del USDA.</li>
-    <li><b>Open Food Facts</b>, solo si escaneas un código de barras: recibe el código del producto, nada más.</li>
-    <li><b>Google</b>, si inicias sesión con tu cuenta de Google, y para enviar los correos de la cuenta (confirmación y recuperación de contraseña).</li>
-    <li><b>Google Play</b>, si contratas Premium, para procesar el pago.</li>
-  </ul>
-  <p>Algunos de estos proveedores están fuera de Chile. Les exigimos medidas de seguridad adecuadas y solo los usamos para prestarte el servicio.</p>
-
-  <h3>6. Cuánto tiempo los conservamos</h3>
-  <p>Mientras tu cuenta esté activa. Al eliminarla, tus datos y tus fotos se borran de inmediato de la base de datos; las copias de seguridad automáticas del proveedor se renuevan y desaparecen tras un período limitado. Si fuiste parte de una lista grupal, tu aporte se quita de esa lista.</p>
-
-  <h3>7. Tus derechos</h3>
-  <p>Tienes derecho a acceder a tus datos, corregirlos, eliminarlos, oponerte a su tratamiento y pedir que te los entreguemos en un formato que puedas llevar a otro servicio (portabilidad). Desde la app puedes ver y corregir tus datos (Mi perfil), exportarlos en PDF o Excel, y eliminarlos junto con tu cuenta, también desde <a href="#eliminar-cuenta">esta página</a>. Para cualquier otra solicitud escríbenos a <b class="contacto"></b>; responderemos dentro de los plazos legales. Si no quedas conforme, puedes reclamar ante la autoridad de protección de datos personales que corresponda.</p>
-
-  <h3>8. Seguridad</h3>
-  <p>Usamos conexiones cifradas (HTTPS), contraseñas cifradas y reglas de acceso por usuario en cada tabla. Ningún sistema es perfecto: si detectamos un incidente que afecte tus datos, te avisaremos y tomaremos las medidas necesarias.</p>
-
-  <h3>9. Edad mínima</h3>
-  <p>Jela Fit está dirigida a personas mayores de 18 años. No recolectamos a sabiendas datos de menores de edad.</p>
-
-  <h3>10. Aviso de salud</h3>
-  <p>Los cálculos son estimaciones educativas y no constituyen diagnóstico ni tratamiento. Si estás embarazada, en lactancia, tienes una condición de salud o antecedentes de trastornos de la conducta alimentaria, consulta a un profesional antes de cambiar tu alimentación. Si te sientes mal siguiendo tu plan, suspéndelo y consulta a un médico. Revisa también nuestros <a href="#terminos">términos y condiciones</a>.</p>
-
-  <h3>11. Cambios</h3>
-  <p>Si cambiamos esta política, publicaremos la nueva versión aquí con su fecha y te lo avisaremos en la app cuando el cambio sea relevante.</p>
-</div></section>
-
-<style>
-.pie{background:#3b2f25;color:#e9ddd0;font-size:14px}.pie .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}.pie a{color:#e9ddd0}
-</style>
-<footer class="band pie" style="padding-block:28px"><div class="wrap">
-  <span>© 2026 Jela Fit · Nutrición con equilibrio</span>
-  <span><a href="#terminos">Términos</a> · <a href="#privacidad">Privacidad</a> · <a href="#eliminar-cuenta">Eliminar cuenta</a> · <span class="contacto"></span></span>
+</main>
+<footer class="band pie" style="padding-block:30px"><div class="wrap">
+  <a class="logo" href="./"><img src="favicon.png?v=2" alt=""><span>Jela Fit</span></a>
+  <span>© <span class="anio">2026</span> Jela Fit · Nutrición con equilibrio</span>
+  <span><a href="terminos/">Términos</a> · <a href="privacidad/">Privacidad</a> · <a href="eliminar-cuenta/">Eliminar cuenta</a> · <span class="contacto"></span></span>
 </div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script src="sitio.js"></script>
 <script>
+// Enlaces antiguos de la app (index.html#terminos…) llevan a las páginas nuevas.
 {
-  // ===== CONFIGURACIÓN: edita estas líneas antes de publicar =====
-  const CONFIG = {
-    supabaseUrl: 'https://hkkszcffbxezkbkbbuqu.supabase.co',
-    // Llave pública (anon): es seguro tenerla aquí, la seguridad la dan las reglas RLS.
-    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhra3N6Y2ZmYnhlemtia2JidXF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0OTgzNTAsImV4cCI6MjEwNTA3NDM1MH0.b2GMRXFvm7oqHIMVrEyzs_IDp1Zo5GVsk3pO34gh2Z8',
-    responsable: 'Jean Castillo',               // tu nombre completo
-    contacto: 'jelafit.app@gmail.com',          // correo de Jela Fit
-    googlePlay: '',                             // enlace de la app cuando esté publicada
-    versionPolitica: '2026-12-14',
-  };
-  // ================================================================
-
-  for (const el of document.querySelectorAll('.contacto')) el.textContent = CONFIG.contacto;
-  for (const el of document.querySelectorAll('.responsable')) el.textContent = CONFIG.responsable;
-  if (CONFIG.googlePlay) document.getElementById('btn-play').href = CONFIG.googlePlay;
-
-  const sb = window.supabase
-    ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, { auth: { persistSession: false, flowType: 'implicit', detectSessionInUrl: true } })
-    : null;
-
-  const mostrar = (id, texto, ok) => {
-    const m = document.getElementById(id);
-    m.textContent = texto;
-    m.className = 'msg ' + (ok ? 'ok' : 'err');
-  };
-  const traducir = (e) => {
-    const t = String(e && e.message || e).toLowerCase();
-    if (t.includes('invalid login')) return 'Correo o contraseña incorrectos.';
-    if (t.includes('email not confirmed')) return 'Primero confirma tu correo con el enlace que te enviamos.';
-    if (t.includes('already registered')) return 'Ese correo ya tiene una cuenta. Inicia sesión en la app.';
-    if (t.includes('password')) return 'La contraseña no cumple los requisitos (mínimo 8 caracteres).';
-    return 'No pudimos completar la acción. Inténtalo de nuevo en unos minutos.';
-  };
-  const edad = (iso) => {
-    const [a, m, d] = iso.split('-').map(Number);
-    const h = new Date();
-    let e = h.getFullYear() - a;
-    if (h.getMonth() + 1 < m || (h.getMonth() + 1 === m && h.getDate() < d)) e--;
-    return e;
-  };
-
-  // ----- Crear cuenta -----
-  document.getElementById('f-registro').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const v = (id) => document.getElementById(id).value.trim();
-    const nombre = v('r-nombre'), email = v('r-email'), pass = document.getElementById('r-pass').value;
-    const sexo = v('r-sexo'), nac = v('r-nac'), act = v('r-act');
-    if (nombre.length < 2) return mostrar('r-msg', 'Escribe tu nombre.', false);
-    if (!/^\S+@\S+\.\S+$/.test(email)) return mostrar('r-msg', 'Escribe un correo válido.', false);
-    if (pass.length < 8) return mostrar('r-msg', 'La contraseña debe tener al menos 8 caracteres.', false);
-    if (!sexo || !nac || !act) return mostrar('r-msg', 'Completa sexo, fecha de nacimiento y nivel de actividad.', false);
-    if (edad(nac) < 18) return mostrar('r-msg', 'Jela Fit es solo para mayores de 18 años.', false);
-    if (!document.getElementById('r-ok').checked) return mostrar('r-msg', 'Debes aceptar los términos y condiciones y la política de privacidad.', false);
-    if (!sb) return mostrar('r-msg', 'No se pudo conectar. Revisa tu conexión y recarga la página.', false);
-    const btn = document.getElementById('r-btn');
-    btn.disabled = true; btn.textContent = 'Creando…';
-    try {
-      const { error } = await sb.auth.signUp({
-        email, password: pass,
-        options: {
-          emailRedirectTo: location.origin + location.pathname + '?confirmada=1',
-          data: {
-            nombre, sexo, fecha_nacimiento: nac, nivel_actividad: act,
-            alergias: [], patologias: [], onboarding_completo: true,
-            consentimiento_version: CONFIG.versionPolitica,
-          },
-        },
-      });
-      if (error) throw error;
-      ev.target.reset();
-      mostrar('r-msg', '¡Listo! Te enviamos un correo para confirmar tu cuenta. Después descarga la app e inicia sesión.', true);
-    } catch (e) {
-      mostrar('r-msg', traducir(e), false);
-    } finally {
-      btn.disabled = false; btn.textContent = 'Crear mi cuenta';
-    }
-  });
-
-  // ----- Eliminar cuenta -----
-  const conf = document.getElementById('e-conf'), eBtn = document.getElementById('e-btn');
-  conf.addEventListener('input', () => { eBtn.disabled = conf.value.trim().toUpperCase() !== 'ELIMINAR'; });
-  document.getElementById('f-eliminar').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const email = document.getElementById('e-email').value.trim();
-    const pass = document.getElementById('e-pass').value;
-    if (!email || !pass) return mostrar('e-msg', 'Escribe tu correo y tu contraseña.', false);
-    if (!sb) return mostrar('e-msg', 'No se pudo conectar. Revisa tu conexión y recarga la página.', false);
-    eBtn.disabled = true; eBtn.textContent = 'Eliminando…';
-    try {
-      const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-      if (error) throw error;
-      const uid = data.user.id;
-      for (const bucket of ['avatares', 'progreso']) {          // fotos primero
-        try {
-          const { data: archivos } = await sb.storage.from(bucket).list(uid);
-          if (archivos && archivos.length) await sb.storage.from(bucket).remove(archivos.map(a => uid + '/' + a.name));
-        } catch (_) {}
-      }
-      const { error: e2 } = await sb.rpc('eliminar_mi_cuenta');
-      if (e2) throw e2;
-      try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
-      ev.target.reset();
-      mostrar('e-msg', 'Tu cuenta y todos tus datos fueron eliminados. Puedes volver a registrarte cuando quieras.', true);
-    } catch (e) {
-      mostrar('e-msg', traducir(e), false);
-    } finally {
-      eBtn.textContent = 'Eliminar definitivamente';
-      eBtn.disabled = conf.value.trim().toUpperCase() !== 'ELIMINAR';
-    }
-  });
-
-
-  // ----- Recuperar contraseña -----
-  const urlBase = location.origin + location.pathname;
-  const modoNueva = () => {
-    document.getElementById('f-recuperar').hidden = true;
-    document.getElementById('f-nueva').hidden = false;
-    document.getElementById('rc-intro').textContent = 'Crea tu contraseña nueva. Luego úsala para iniciar sesión en la app.';
-    document.getElementById('recuperar-contrasena').scrollIntoView();
-  };
-  document.getElementById('f-recuperar').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const email = document.getElementById('rc-email').value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return mostrar('rc-msg', 'Escribe un correo válido.', false);
-    if (!sb) return mostrar('rc-msg', 'No se pudo conectar. Revisa tu conexión y recarga la página.', false);
-    const btn = document.getElementById('rc-btn');
-    btn.disabled = true; btn.textContent = 'Enviando…';
-    try {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlBase });
-      if (error) throw error;
-      mostrar('rc-msg', 'Si el correo tiene una cuenta, te enviamos un enlace. Revisa también la carpeta de spam.', true);
-    } catch (e) {
-      mostrar('rc-msg', traducir(e), false);
-    } finally {
-      btn.disabled = false; btn.textContent = 'Enviar enlace';
-    }
-  });
-  document.getElementById('f-nueva').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const p1 = document.getElementById('nc-pass').value, p2 = document.getElementById('nc-pass2').value;
-    if (p1.length < 8) return mostrar('rc-msg', 'La contraseña debe tener al menos 8 caracteres.', false);
-    if (p1 !== p2) return mostrar('rc-msg', 'Las contraseñas no coinciden.', false);
-    const btn = document.getElementById('nc-btn');
-    btn.disabled = true; btn.textContent = 'Guardando…';
-    try {
-      const { error } = await sb.auth.updateUser({ password: p1 });
-      if (error) throw error;
-      try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
-      ev.target.reset();
-      document.getElementById('f-nueva').hidden = true;
-      mostrar('rc-msg', '¡Listo! Tu contraseña se actualizó. Ya puedes iniciar sesión en la app.', true);
-    } catch (e) {
-      mostrar('rc-msg', 'El enlace venció o ya se usó. Pide uno nuevo.', false);
-      document.getElementById('f-recuperar').hidden = false;
-    } finally {
-      btn.disabled = false; btn.textContent = 'Guardar contraseña nueva';
-    }
-  });
-  if (sb) {
-    // Enlace del correo: tokens en el hash (flujo implícito) o token_hash en la URL.
-    sb.auth.onAuthStateChange((evento) => { if (evento === 'PASSWORD_RECOVERY') modoNueva(); });
-    const q = new URLSearchParams(location.search);
-    if (q.get('type') === 'recovery' && q.get('token_hash')) {
-      sb.auth.verifyOtp({ token_hash: q.get('token_hash'), type: 'recovery' })
-        .then(({ error }) => error ? mostrar('rc-msg', 'El enlace venció o ya se usó. Pide uno nuevo.', false) : modoNueva());
-    } else if (location.hash.includes('type=recovery')) {
-      modoNueva();
-    }
-  }
-
-  // Vuelta desde el correo de confirmación
-  if (new URLSearchParams(location.search).get('confirmada') || location.hash.includes('type=signup')) {
-    document.getElementById('crear-cuenta').scrollIntoView();
-    mostrar('r-msg', '¡Tu correo está confirmado! Ya puedes iniciar sesión en la app.', true);
-  }
+  const h = location.hash;
+  const destino = { '#terminos': 'terminos/', '#privacidad': 'privacidad/', '#eliminar-cuenta': 'eliminar-cuenta/', '#recuperar-contrasena': 'recuperar-contrasena/', '#crear-cuenta': 'app/' }[h];
+  if (destino) location.replace(destino);
+  // Enlaces de correos antiguos con el token de recuperación.
+  else if (h.includes('type=recovery') || new URLSearchParams(location.search).get('type') === 'recovery') location.replace('recuperar-contrasena/' + location.search + h);
+  else if (h.includes('access_token') || new URLSearchParams(location.search).get('confirmada')) location.replace('app/' + location.search + h);
 }
 </script>
 </body>

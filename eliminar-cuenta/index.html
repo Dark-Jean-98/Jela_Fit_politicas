@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar tu cuenta · Jela Fit</title>
+<meta name="description" content="Elimina tu cuenta de Jela Fit y todos tus datos.">
+<meta property="og:title" content="Eliminar tu cuenta · Jela Fit">
+<meta property="og:description" content="Elimina tu cuenta de Jela Fit y todos tus datos.">
+<meta property="og:image" content="../apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><img src="../favicon.png?v=2" alt=""><span>Jela Fit</span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="../#funciones">Funciones</a><a href="../#planes">Planes</a><a href="../#preguntas">Preguntas</a>
+    <a class="btn btn-p" href="../app/">Entrar</a>
+  </nav>
+</div></header>
+<main>
+<section class="band" id="eliminar-cuenta" style="background:var(--apoyo)"><div class="wrap form-grid">
+  <div>
+    <a class="volver" href="../">&larr; Volver al inicio</a>
+    <h1 style="font-size:clamp(30px,4vw,42px)">Eliminar tu cuenta</h1>
+    <p>Puedes eliminar tu cuenta cuando quieras, desde la app (<b>Mi perfil → Eliminar mi cuenta</b>) o aquí mismo. Se borran de forma permanente:</p>
+    <ul class="lista"><li>Tu cuenta, perfil, alergias y condiciones de salud.</li><li>Tus controles, medidas, planes y registros diarios.</li><li>Tus recetas, menús, listas de compras y despensa (y tu aporte a las listas compartidas).</li><li>Tu foto de perfil, tus fotos de progreso y de recetas.</li></ul>
+    <p><b>Si tienes Premium,</b> cancela también la suscripción en Google Play: eliminar la cuenta no la cancela.</p>
+    <p>Los datos se eliminan de inmediato de la base de datos. Después podrás volver a registrarte con el mismo correo, empezando desde cero.</p>
+    <p style="font-size:14px;color:var(--suave)">¿No recuerdas tu contraseña? <a href="../recuperar-contrasena/">Recupérala aquí</a>, o escríbenos a <b class="contacto"></b> desde el correo de tu cuenta y la eliminaremos por ti en un máximo de 30 días.</p>
+  </div>
+  <form class="panel" id="f-eliminar" novalidate>
+    <label for="e-email">Correo de tu cuenta</label><input id="e-email" type="email" autocomplete="email" required>
+    <label for="e-pass">Contraseña</label><input id="e-pass" type="password" autocomplete="current-password" required>
+    <label for="e-conf">Para confirmar, escribe <b>ELIMINAR</b></label><input id="e-conf" autocomplete="off" autocapitalize="characters">
+    <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center;background:var(--rojo)" id="e-btn" disabled>Eliminar definitivamente</button>
+    <div class="msg" id="e-msg" role="status"></div>
+  </form>
+</div></section></main>
+<footer class="band pie" style="padding-block:30px"><div class="wrap">
+  <a class="logo" href="../"><img src="../favicon.png?v=2" alt=""><span>Jela Fit</span></a>
+  <span>© <span class="anio">2026</span> Jela Fit · Nutrición con equilibrio</span>
+  <span><a href="../terminos/">Términos</a> · <a href="../privacidad/">Privacidad</a> · <a href="../eliminar-cuenta/">Eliminar cuenta</a> · <span class="contacto"></span></span>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script src="../sitio.js"></script>
+<script>
+{
+  const sb = clienteSupabase();
+  const conf = document.getElementById('e-conf'), eBtn = document.getElementById('e-btn');
+  conf.addEventListener('input', () => { eBtn.disabled = conf.value.trim().toUpperCase() !== 'ELIMINAR'; });
+  document.getElementById('f-eliminar').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const email = document.getElementById('e-email').value.trim();
+    const pass = document.getElementById('e-pass').value;
+    if (!email || !pass) return mostrar('e-msg', 'Escribe tu correo y tu contraseña.', false);
+    if (!sb) return mostrar('e-msg', 'No se pudo conectar. Revisa tu conexión y recarga la página.', false);
+    eBtn.disabled = true; eBtn.textContent = 'Eliminando…';
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if (error) throw error;
+      const uid = data.user.id;
+      for (const bucket of ['avatares', 'progreso', 'recetas', 'exportaciones']) {   // fotos y archivos primero
+        try {
+          const { data: archivos } = await sb.storage.from(bucket).list(uid);
+          if (archivos && archivos.length) await sb.storage.from(bucket).remove(archivos.map(a => uid + '/' + a.name));
+        } catch (_) {}
+      }
+      const { error: e2 } = await sb.rpc('eliminar_mi_cuenta');
+      if (e2) throw e2;
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
+      ev.target.reset();
+      mostrar('e-msg', 'Tu cuenta y todos tus datos fueron eliminados. Puedes volver a registrarte cuando quieras.', true);
+    } catch (e) {
+      mostrar('e-msg', traducir(e), false);
+    } finally {
+      eBtn.textContent = 'Eliminar definitivamente';
+      eBtn.disabled = conf.value.trim().toUpperCase() !== 'ELIMINAR';
+    }
+  });
+}
+</script>
+</body>
+</html>

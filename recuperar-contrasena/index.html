@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar tu contraseña · Jela Fit</title>
+<meta name="description" content="Crea una contraseña nueva para tu cuenta de Jela Fit.">
+<meta property="og:title" content="Recuperar tu contraseña · Jela Fit">
+<meta property="og:description" content="Crea una contraseña nueva para tu cuenta de Jela Fit.">
+<meta property="og:image" content="../apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png?v=2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><img src="../favicon.png?v=2" alt=""><span>Jela Fit</span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="../#funciones">Funciones</a><a href="../#planes">Planes</a><a href="../#preguntas">Preguntas</a>
+    <a class="btn btn-p" href="../app/">Entrar</a>
+  </nav>
+</div></header>
+<main>
+<section class="band" id="recuperar-contrasena"><div class="wrap form-grid">
+  <div>
+    <a class="volver" href="../">&larr; Volver al inicio</a>
+    <h1 style="font-size:clamp(30px,4vw,42px)">Recuperar tu contraseña</h1>
+    <p id="rc-intro">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva. Ábrelo desde este mismo navegador o desde tu teléfono.</p>
+    <p style="font-size:14px;color:var(--suave)">Después, inicia sesión con tu contraseña nueva en la app o en <a href="../app/">Jela Fit web</a>.</p>
+  </div>
+  <div class="panel">
+    <form id="f-recuperar" novalidate>
+      <label for="rc-email">Correo de tu cuenta</label><input id="rc-email" type="email" autocomplete="email" required>
+      <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center" id="rc-btn">Enviar enlace</button>
+    </form>
+    <form id="f-nueva" novalidate hidden>
+      <label for="nc-pass">Contraseña nueva (mínimo 8 caracteres)</label><input id="nc-pass" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="nc-pass2">Repite la contraseña nueva</label><input id="nc-pass2" type="password" autocomplete="new-password" required>
+      <button class="btn btn-p" style="margin-top:18px;width:100%;justify-content:center" id="nc-btn">Guardar contraseña nueva</button>
+    </form>
+    <div class="msg" id="rc-msg" role="status"></div>
+  </div>
+</div></section></main>
+<footer class="band pie" style="padding-block:30px"><div class="wrap">
+  <a class="logo" href="../"><img src="../favicon.png?v=2" alt=""><span>Jela Fit</span></a>
+  <span>© <span class="anio">2026</span> Jela Fit · Nutrición con equilibrio</span>
+  <span><a href="../terminos/">Términos</a> · <a href="../privacidad/">Privacidad</a> · <a href="../eliminar-cuenta/">Eliminar cuenta</a> · <span class="contacto"></span></span>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script src="../sitio.js"></script>
+<script>
+{
+  const sb = clienteSupabase();
+  const urlBase = location.origin + location.pathname;
+  const modoNueva = () => {
+    document.getElementById('f-recuperar').hidden = true;
+    document.getElementById('f-nueva').hidden = false;
+    document.getElementById('rc-intro').textContent = 'Crea tu contraseña nueva. Luego úsala para iniciar sesión en la app.';
+  };
+  document.getElementById('f-recuperar').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const email = document.getElementById('rc-email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return mostrar('rc-msg', 'Escribe un correo válido.', false);
+    if (!sb) return mostrar('rc-msg', 'No se pudo conectar. Revisa tu conexión y recarga la página.', false);
+    const btn = document.getElementById('rc-btn');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlBase });
+      if (error) throw error;
+      mostrar('rc-msg', 'Si el correo tiene una cuenta, te enviamos un enlace. Revisa también la carpeta de spam.', true);
+    } catch (e) {
+      mostrar('rc-msg', traducir(e), false);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Enviar enlace';
+    }
+  });
+  document.getElementById('f-nueva').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const p1 = document.getElementById('nc-pass').value, p2 = document.getElementById('nc-pass2').value;
+    if (p1.length < 8) return mostrar('rc-msg', 'La contraseña debe tener al menos 8 caracteres.', false);
+    if (p1 !== p2) return mostrar('rc-msg', 'Las contraseñas no coinciden.', false);
+    const btn = document.getElementById('nc-btn');
+    btn.disabled = true; btn.textContent = 'Guardando…';
+    try {
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) throw error;
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
+      ev.target.reset();
+      document.getElementById('f-nueva').hidden = true;
+      mostrar('rc-msg', '¡Listo! Tu contraseña se actualizó. Ya puedes iniciar sesión en la app.', true);
+    } catch (e) {
+      mostrar('rc-msg', 'El enlace venció o ya se usó. Pide uno nuevo.', false);
+      document.getElementById('f-recuperar').hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Guardar contraseña nueva';
+    }
+  });
+  if (sb) {
+    sb.auth.onAuthStateChange((evento) => { if (evento === 'PASSWORD_RECOVERY') modoNueva(); });
+    const q = new URLSearchParams(location.search);
+    if (q.get('type') === 'recovery' && q.get('token_hash')) {
+      sb.auth.verifyOtp({ token_hash: q.get('token_hash'), type: 'recovery' })
+        .then(({ error }) => error ? mostrar('rc-msg', 'El enlace venció o ya se usó. Pide uno nuevo.', false) : modoNueva());
+    } else if (location.hash.includes('type=recovery')) {
+      modoNueva();
+    } else if (location.hash.includes('error_code=otp_expired')) {
+      mostrar('rc-msg', 'El enlace venció o ya se usó. Pide uno nuevo.', false);
+    }
+  }
+}
+</script>
+</body>
+</html>
