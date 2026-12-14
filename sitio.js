@@ -4,7 +4,7 @@ const CONFIG = {
   supabaseUrl: 'https://hkkszcffbxezkbkbbuqu.supabase.co',
   // Llave pública (anon): es seguro tenerla aquí, la seguridad la dan las reglas RLS.
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhra3N6Y2ZmYnhlemtia2JidXF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0OTgzNTAsImV4cCI6MjEwNTA3NDM1MH0.b2GMRXFvm7oqHIMVrEyzs_IDp1Zo5GVsk3pO34gh2Z8',
-  responsable: 'Jean Castillo',
+  responsable: 'Jela Fit',
   contacto: 'jelafit.app@gmail.com',
   googlePlay: '',            // enlace de la app cuando esté publicada en Google Play
   versionPolitica: '2026-12-14',
