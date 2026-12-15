@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /recuperar-contrasena/
+
+Sitemap: https://jelafit.com/sitemap.xml
