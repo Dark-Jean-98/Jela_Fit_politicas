@@ -6,7 +6,10 @@ const CONFIG = {
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhra3N6Y2ZmYnhlemtia2JidXF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0OTgzNTAsImV4cCI6MjEwNTA3NDM1MH0.b2GMRXFvm7oqHIMVrEyzs_IDp1Zo5GVsk3pO34gh2Z8',
   responsable: 'Jela Fit',
   contacto: 'jelafit.app@gmail.com',
-  googlePlay: '',            // enlace de la app cuando esté publicada en Google Play
+  // Enlaces de las tiendas. Déjalos vacíos hasta que la app esté publicada:
+  // la ventana «Descarga la app» solo aparece si hay al menos uno.
+  googlePlay: '',            // 'https://play.google.com/store/apps/details?id=com.jelafit.app'
+  appStore: '',              // 'https://apps.apple.com/app/idXXXXXXXXXX'
   versionPolitica: '2026-12-14',
   redes: [
     { nombre: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597822341774' },
@@ -35,7 +38,71 @@ for (const el of document.querySelectorAll('.redes')) {
     `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS_REDES[r.nombre]}"/></svg></a>`).join('');
 }
 if (CONFIG.googlePlay) {
-  for (const el of document.querySelectorAll('.btn-play')) { el.href = CONFIG.googlePlay; el.classList.remove('pronto'); }
+  for (const el of document.querySelectorAll('.btn-play')) { el.href = CONFIG.googlePlay; el.classList.remove('pronto'); el.textContent = 'Descargar en Google Play'; }
+  for (const el of document.querySelectorAll('.nota-hero')) el.textContent = 'Disponible en Google Play. También puedes usarla desde tu navegador.';
+}
+
+// ===== Descarga la app =====
+// iPhone, Android o computador (para mostrar el botón o el QR).
+function dispositivo() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/i.test(ua)) return 'android';
+  return 'computador';
+}
+const ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a.5.5 0 0 0 .77.42l13.5-8.5a.5.5 0 0 0 0-.84L5.77 3.08A.5.5 0 0 0 5 3.5Z"/></svg>';
+const ICONO_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8ZM14.1 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3Z"/></svg>';
+
+function botonesTiendas(disp) {
+  const b = [];
+  const play = CONFIG.googlePlay
+    ? `<a class="btn btn-tienda" href="${CONFIG.googlePlay}" target="_blank" rel="noopener">${ICONO_PLAY}<span><small>Disponible en</small>Google Play</span></a>`
+    : `<span class="btn btn-tienda pronto">${ICONO_PLAY}<span><small>Próximamente en</small>Google Play</span></span>`;
+  const ios = CONFIG.appStore
+    ? `<a class="btn btn-tienda" href="${CONFIG.appStore}" target="_blank" rel="noopener">${ICONO_APPLE}<span><small>Descárgala en</small>App Store</span></a>`
+    : `<span class="btn btn-tienda pronto">${ICONO_APPLE}<span><small>Próximamente en</small>App Store</span></span>`;
+  // En el teléfono, primero la tienda de ese teléfono.
+  if (disp === 'ios') b.push(ios, play); else b.push(play, ios);
+  return b.join('');
+}
+
+function ventanaDescarga() {
+  if (!CONFIG.googlePlay && !CONFIG.appStore) return;
+  const CLAVE = 'jelafit_descarga_cerrada';
+  try {
+    const cerrada = Number(localStorage.getItem(CLAVE) || 0);
+    if (Date.now() - cerrada < 7 * 864e5) return;   // no molestar por 7 días
+  } catch (_) { /* sin almacenamiento: se muestra igual */ }
+  const disp = dispositivo();
+  const qr = disp === 'computador'
+    ? `<div class="qr"><img src="/descargar/qr.svg" width="164" height="164" alt="Código QR para descargar Jela Fit"><p>Escanéalo con la cámara de tu teléfono</p></div>`
+    : '';
+  const fondo = document.createElement('div');
+  fondo.className = 'ventana-fondo';
+  fondo.innerHTML = `
+    <div class="ventana" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ventana-titulo">
+      <button class="ventana-cerrar" type="button" aria-label="Cerrar">&times;</button>
+      <img class="ventana-logo" src="/icon-192.png" width="64" height="64" alt="">
+      <h3 id="ventana-titulo">Lleva Jela Fit en tu teléfono</h3>
+      <p>Registra tus comidas en segundos, recibe recordatorios y usa tu plan donde estés. Es la misma cuenta que en la web.</p>
+      <div class="ventana-cuerpo">${qr}<div class="tiendas">${botonesTiendas(disp)}</div></div>
+      <button class="ventana-seguir" type="button">Seguir en la web</button>
+    </div>`;
+  const cerrar = () => {
+    try { localStorage.setItem(CLAVE, String(Date.now())); } catch (_) { /* nada */ }
+    fondo.classList.remove('visible');
+    setTimeout(() => fondo.remove(), 250);
+    document.removeEventListener('keydown', esc);
+  };
+  const esc = (e) => { if (e.key === 'Escape') cerrar(); };
+  fondo.addEventListener('click', (e) => { if (e.target === fondo) cerrar(); });
+  fondo.querySelector('.ventana-cerrar').addEventListener('click', cerrar);
+  fondo.querySelector('.ventana-seguir').addEventListener('click', cerrar);
+  for (const a of fondo.querySelectorAll('a.btn-tienda')) a.addEventListener('click', cerrar);
+  document.addEventListener('keydown', esc);
+  document.body.appendChild(fondo);
+  requestAnimationFrame(() => fondo.classList.add('visible'));
+  fondo.querySelector('.ventana').focus();
 }
 
 function clienteSupabase() {

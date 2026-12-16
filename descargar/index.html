@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descarga Jela Fit</title>
+<meta name="description" content="Descarga la app Jela Fit en tu teléfono.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main class="band centro descarga"><div class="wrap" style="max-width:520px">
+  <img src="/icon-192.png" width="80" height="80" alt="" style="border-radius:20px">
+  <h2 style="margin-top:14px">Descarga Jela Fit</h2>
+  <p class="lead" id="texto">Elige tu tienda. Es la misma cuenta que en la web.</p>
+  <div class="tiendas" id="tiendas" style="margin:22px auto 0;max-width:280px"></div>
+  <p style="margin-top:24px"><a href="/app/">O úsala desde el navegador</a></p>
+</div></main>
+<script src="/sitio.js"></script>
+<script>
+// El QR de la portada trae aquí: cada teléfono va directo a su tienda.
+{
+  const disp = dispositivo();
+  const destino = disp === 'ios' ? CONFIG.appStore : disp === 'android' ? CONFIG.googlePlay : '';
+  if (destino) location.replace(destino);
+  else {
+    document.getElementById('tiendas').innerHTML = botonesTiendas(disp);
+    if (disp === 'ios' && !CONFIG.appStore) {
+      document.getElementById('texto').textContent =
+        'La app para iPhone llega pronto. Mientras tanto, úsala desde el navegador con tu misma cuenta.';
+    }
+  }
+}
+</script>
+</body>
+</html>
